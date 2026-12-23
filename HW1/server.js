@@ -1,3 +1,4 @@
+// Server of homework 1, port 8080 or the PORT variable. Open http://localhost:8080/hw1/something
 // grab the packages we need
 let express = require('express');
 let app = express();
