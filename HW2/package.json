@@ -1,9 +1,16 @@
 {
-  "name": "express-parameters",
-  "main": "server.js",
+  "name": "cs591-hw2",
+  "main": "app.js",
   "dependencies": {
-    "body-parser": "^1.17.2",
-    "express": "~4.10.2",
-    "mongoose": "^4.10.5"
+    "express": "^4.22.0",
+    "mongoose": "^9.0.0"
+  },
+  "scripts": {
+    "start": "node app.js",
+    "test": "node --test"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20.19"
   }
 }
