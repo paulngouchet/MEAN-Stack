@@ -1,3 +1,4 @@
+// Server of homework 2, port 8080 or the PORT variable. The routes are in hw2.js
 // grab the packages we need
 let express = require('express');
 let app = express();

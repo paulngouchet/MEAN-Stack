@@ -1,19 +1,23 @@
+// Homework 2: same as homework 1 but the strings are saved in mongodb. Needs a local mongodb
 let express = require('express');
 let router = express.Router();
 
 
 let mongoose = require('mongoose')
 
+// Opens the connection to the database cs591, when this file is loaded
 mongoose.connect('mongodb://localhost/cs591')     // I need more explanation and this thing works, i don't quite get it yet.
 
 let Schema = mongoose.Schema
 
+// One document per string
 let stringSchema = new Schema({
 
   string: String,
   length: Number,
 })
 
+// The collection is named strings
 let string = mongoose.model('String', stringSchema)
 
 
@@ -23,6 +27,7 @@ router.use(bodyParser.json());
 router.use(bodyParser.urlencoded({ extended: true }));
 
 //Handle the case where no string is passed in req.body.length == 0
+// POST /hw2, save the string if it is new or give the saved one
 router.post('/', function(req, res) {
 
 
@@ -33,8 +38,10 @@ router.post('/', function(req, res) {
     else{
 
 
+    // Searching first to not save the same string twice
     string.find( {string: req.body.string}, function(err, user){
 
+      // A throw inside this callback stops the server, express does not catch it
       if(err) throw err
 
       if(!user.length){
@@ -47,6 +54,7 @@ router.post('/', function(req, res) {
           length: lengthString
         })
 
+        // Not waiting for the end, saved is sent even when the save fails
         newString.save()
 
           res.send("saved");
@@ -65,6 +73,7 @@ router.post('/', function(req, res) {
 
 
 
+// GET /hw2/hello, also saves the string when it is new
 router.get('/:name', function(req, res) {
 
 
@@ -94,6 +103,7 @@ router.get('/:name', function(req, res) {
 
 });
 
+// DELETE /hw2/hello, remove the string from the database
 router.delete('/:name', function (req, res, next) {
 
   string.find( {string: req.params.name}, function(err, user){
@@ -123,6 +133,7 @@ router.delete('/:name', function (req, res, next) {
 
 })
 
+// GET /hw2, all the saved strings
 router.get('/', function(req, res, next) {
 
     string.find({}, function(err, users)
